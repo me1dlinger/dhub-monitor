@@ -633,20 +633,20 @@
         var opts = Object.assign({
             items: [],
             size: 260,
-            thickness: 16,
+            thickness: 24,
             formatValue: compact,
             centerLabel: '',
             label: '分布图'
         }, options || {});
 
         function draw() {
-            var box = Math.min(opts.size, Math.max(160, host.clientWidth || opts.size));
+            var box = Math.min(opts.size, Math.max(170, host.clientWidth || opts.size));
             host.innerHTML = '';
             var items = opts.items.filter(function (item) { return item && item.value > 0; });
             if (!items.length) {
                 var empty = document.createElement('div');
                 empty.className = 'chart-empty';
-                empty.style.minHeight = '180px';
+                empty.style.minHeight = '190px';
                 empty.textContent = opts.emptyText || '暂无数据';
                 host.appendChild(empty);
                 return;
@@ -655,9 +655,10 @@
             var total = items.reduce(function (sum, item) { return sum + item.value; }, 0);
             var cx = box / 2;
             var cy = box / 2;
-            var radius = box / 2 - opts.thickness / 2 - 2;
+            var thickness = opts.thickness;
+            var radius = box / 2 - thickness / 2 - 3;
             var circumference = 2 * Math.PI * radius;
-            var gap = items.length > 1 ? 2.5 : 0;
+            var gapPx = items.length > 1 ? 4 : 0;
 
             var svg = node('svg', {
                 width: box,
@@ -673,32 +674,30 @@
             node('circle', {
                 cx: cx, cy: cy, r: radius,
                 fill: 'none',
-                stroke: 'var(--line)',
-                'stroke-width': opts.thickness
+                stroke: 'var(--surface-3)',
+                'stroke-width': thickness
             }, svg);
 
             var animate = !reduced();
             var offset = 0;
             var arcs = [];
-            items.forEach(function (item) {
+            items.forEach(function (item, index) {
                 var fraction = item.value / total;
-                var length = Math.max(0, fraction * circumference - gap);
+                var length = Math.max(1.2, fraction * circumference - gapPx);
                 var arc = node('circle', {
                     cx: cx, cy: cy, r: radius,
                     fill: 'none',
                     stroke: item.color,
-                    'stroke-width': opts.thickness,
-                    'stroke-linecap': 'round',
+                    'stroke-width': thickness,
                     'stroke-dasharray': length + ' ' + (circumference - length),
                     'stroke-dashoffset': -offset,
                     transform: 'rotate(-90 ' + cx + ' ' + cy + ')',
-                    style: 'transition:stroke-width .2s,opacity .2s;cursor:pointer'
+                    style: 'transition:stroke-width .22s,opacity .22s;cursor:pointer'
                 }, svg);
-                arc.setAttribute('data-color', item.color);
-                arcs.push({ node: arc, item: item });
+                arcs.push({ node: arc, item: item, fraction: fraction });
                 if (animate) {
                     arc.style.opacity = '0';
-                    arc.style.transition = 'opacity .5s ease ' + (120 + arcs.length * 40) + 'ms';
+                    arc.style.transition = 'opacity .5s ease ' + (100 + index * 45) + 'ms';
                     requestAnimationFrame(function () { arc.style.opacity = '1'; });
                 }
                 offset += fraction * circumference;
@@ -715,25 +714,28 @@
             host.appendChild(center);
 
             arcs.forEach(function (entry) {
-                entry.node.addEventListener('pointerenter', function (event) {
+                entry.node.addEventListener('pointerenter', function () {
                     arcs.forEach(function (other) {
-                        other.node.style.opacity = other === entry ? '1' : '.32';
-                        other.node.style.strokeWidth = other === entry ? opts.thickness + 4 : opts.thickness;
+                        other.node.style.opacity = other === entry ? '1' : '.28';
+                        other.node.style.strokeWidth = other === entry ? (thickness + 8) + 'px' : thickness + 'px';
                     });
                     tip.innerHTML = '<div class="chart__tip-row">'
                         + '<span class="chart__tip-dot" style="background:' + entry.item.color + '"></span>'
                         + '<span>' + esc(entry.item.label) + '</span>'
-                        + '<b>' + esc(opts.formatValue(entry.item.value)) + '</b></div>';
+                        + '<b>' + esc(opts.formatValue(entry.item.value)) + '</b></div>'
+                        + '<div class="chart__tip-head" style="margin:6px 0 0"><span>'
+                        + Math.round(entry.fraction * 1000) / 10 + '%</span></div>';
                     tip.classList.add('is-on');
                     var hostRect = host.getBoundingClientRect();
                     var arcRect = entry.node.getBoundingClientRect();
-                    tip.style.left = Math.max(4, arcRect.left - hostRect.left + arcRect.width / 2 - 40) + 'px';
-                    tip.style.top = Math.max(0, arcRect.top - hostRect.top - 44) + 'px';
+                    tip.style.left = Math.max(4, Math.min(hostRect.width - 140,
+                        arcRect.left - hostRect.left + arcRect.width / 2 - 50)) + 'px';
+                    tip.style.top = Math.max(0, arcRect.top - hostRect.top - 56) + 'px';
                 });
                 entry.node.addEventListener('pointerleave', function () {
                     arcs.forEach(function (other) {
                         other.node.style.opacity = '1';
-                        other.node.style.strokeWidth = opts.thickness;
+                        other.node.style.strokeWidth = thickness + 'px';
                     });
                     tip.classList.remove('is-on');
                 });

@@ -7,6 +7,7 @@
     function kpiCell(options) {
         var cell = document.createElement('div');
         cell.className = 'kpi';
+        if (options.color) cell.style.setProperty('--kpi-color', options.color);
         cell.innerHTML = '<div class="kpi__label">' + (options.icon || '') + Dhm.escapeHtml(options.label) + '</div>'
             + '<div class="kpi__value">--</div>'
             + '<div class="kpi__meta">' + (options.meta || '') + '</div>';
@@ -27,18 +28,21 @@
         wrap.appendChild(kpiCell({
             label: '采集记录',
             icon: ICONS.pulse,
+            color: 'var(--c1)',
             value: total,
             meta: '<span>最近 100 条</span>'
         }));
         wrap.appendChild(kpiCell({
             label: '完全成功率',
             icon: ICONS.check,
+            color: 'var(--c8)',
             value: total ? rate + '%' : '--',
             meta: '<span>成功 ' + success + ' / ' + total + '</span>'
         }));
         wrap.appendChild(kpiCell({
             label: '最近采集',
             icon: ICONS.clock,
+            color: 'var(--c6)',
             value: last ? Dhm.formatRelative(last) : '--',
             meta: last ? '<span class="mono">' + Dhm.formatDateTime(last) + '</span>' : '<span>暂无记录</span>'
         }));
@@ -99,14 +103,14 @@
 
         return '<div class="run" data-index="' + index + '">'
             + '<div class="run__rail"><span class="run__dot ' + (meta.dot ? 'run__dot--' + meta.dot : '') + '"></span></div>'
-            + '<div class="run__main">'
+            + '<div class="run__main" style="--run-color:var(--' + (meta.dot === 'ok' ? 'ok' : meta.dot === 'warn' ? 'warn' : meta.dot === 'bad' ? 'bad' : 'accent') + ')">'
             + '<div class="run__head" role="button" tabindex="' + (hasDetails ? '0' : '-1') + '" aria-expanded="false">'
             + '<span class="run__time">' + Dhm.escapeHtml(Dhm.formatDateTime(log.started_at)) + '</span>'
             + '<span><span class="badge">' + Dhm.escapeHtml(sourceLabel(log.source)) + '</span></span>'
             + '<span><span class="badge ' + meta.cls + '">' + Dhm.escapeHtml(meta.label) + '</span></span>'
             + '<span class="run__counts">' + (log.success_count || 0) + ' / ' + (log.total_images || 0) + '</span>'
             + '<span class="run__dur">' + Dhm.escapeHtml(Dhm.formatDuration(log.duration_ms)) + '</span>'
-            + (hasDetails ? ICONS.chevron.replace('<svg', '<svg class="run__chev"') : '<span></span>')
+            + (hasDetails ? Dhm.icon('chevron-down', 'run__chev') : '<span></span>')
             + '</div>'
             + '<div class="run__body"><div>' + detailsHtml(results) + '</div></div>'
             + '</div></div>';
@@ -117,7 +121,7 @@
         var wrap = Dhm.el('logsList');
         if (!logs.length) {
             wrap.innerHTML = '<div class="empty">'
-                + '<div class="empty__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></div>'
+                + '<div class="empty__mark">' + ICONS.clock + '</div>'
                 + '<p class="empty__title">暂无刷新记录</p>'
                 + '<p class="empty__desc">首次采集会在启动后自动执行。</p></div>';
             return;

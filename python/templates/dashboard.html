@@ -10,7 +10,7 @@
         <div id="daysSeg"></div>
         <div id="imageSelect"></div>
         <button type="button" class="btn btn--primary" id="refreshAll">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4.5V11h-6.5"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"></use></svg>
             <span class="btn__label">刷新</span>
         </button>
     </div>
@@ -23,7 +23,7 @@
         <article class="panel span-12 reveal">
             <header class="panel__head">
                 <h2 class="panel__title">累计拉取趋势
-                    <span class="info" data-tip="各仓库累计 pull_count" tabindex="0" role="img" aria-label="指标说明">i</span>
+                    <span class="info" data-tip="各仓库累计 pull_count" tabindex="0" role="img" aria-label="指标说明"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
                 </h2>
                 <div class="panel__tools"><div id="totalsScaleSeg"></div></div>
             </header>
@@ -36,7 +36,7 @@
         <article class="panel span-7 reveal" style="--delay:70ms">
             <header class="panel__head">
                 <h2 class="panel__title">每日拉取速率
-                    <span class="info" data-tip="相邻观测日增量 ÷ 间隔天数" tabindex="0" role="img" aria-label="指标说明">i</span>
+                    <span class="info" data-tip="相邻观测日增量 ÷ 间隔天数" tabindex="0" role="img" aria-label="指标说明"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
                 </h2>
             </header>
             <div class="panel__body">
@@ -47,7 +47,7 @@
         <article class="panel span-5 reveal" style="--delay:110ms">
             <header class="panel__head">
                 <h2 class="panel__title">拉取分布
-                    <span class="info" data-tip="各仓库在累计拉取中的占比" tabindex="0" role="img" aria-label="指标说明">i</span>
+                    <span class="info" data-tip="各仓库在累计拉取中的占比" tabindex="0" role="img" aria-label="指标说明"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
                 </h2>
             </header>
             <div class="panel__body">
@@ -66,9 +66,7 @@
 
     <section class="panel hidden" id="emptyPanel">
         <div class="empty">
-            <div class="empty__mark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8l-8.5-4.5L3.5 8v8l8.5 4.5L20.5 16V8z"/><path d="M3.5 8l8.5 4.5L20.5 8"/></svg>
-            </div>
+            <div class="empty__mark"><svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg></div>
             <p class="empty__title">还没有监控仓库</p>
             <a class="btn btn--primary" href="/manage">添加镜像</a>
         </div>
@@ -79,7 +77,7 @@
     <header class="head">
         <div class="head__lead">
             <button type="button" class="head__back" id="backToOverview">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
                 返回总览
             </button>
             <h1 class="head__title" id="detailName">--</h1>
@@ -91,7 +89,7 @@
         </div>
         <div class="head__actions">
             <button type="button" class="btn" id="refreshOne">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4.5V11h-6.5"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"></use></svg>
                 <span class="btn__label">刷新此镜像</span>
             </button>
         </div>

@@ -11,6 +11,12 @@
         return 'https://hub.docker.com/' + path;
     }
 
+    function seriesColor(index) {
+        var value = getComputedStyle(document.documentElement)
+            .getPropertyValue('--c' + ((index % 9) + 1)).trim();
+        return value || 'var(--accent)';
+    }
+
     function markText(img) {
         return (img.namespace === 'library' ? img.name : img.namespace).slice(0, 2);
     }
@@ -28,13 +34,13 @@
         Dhm.el('imagesCount').textContent = '';
     }
 
-    function rowHtml(img) {
+    function rowHtml(img, index) {
         var latest = img.latest;
         var total = latest ? Dhm.formatNumber(latest.pulls_total) : '--';
         var rate = latest ? Dhm.formatCompact(latest.avg_pulls_per_day) : '--';
         var observed = latest ? Dhm.formatRelative(latest.captured_at) : '等待采集';
 
-        return '<div class="list__row" data-id="' + img.id + '">'
+        return '<div class="list__row" data-id="' + img.id + '" style="--row-color:' + seriesColor(index) + '">'
             + '<div class="list__cell list__img">'
             + '<span class="list__mark">' + Dhm.escapeHtml(markText(img)) + '</span>'
             + '<span class="list__names"><span class="list__name">' + Dhm.escapeHtml(img.display_name) + '</span>'
@@ -57,12 +63,12 @@
 
         if (!images.length) {
             body.innerHTML = '<div class="empty">'
-                + '<div class="empty__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8l-8.5-4.5L3.5 8v8l8.5 4.5L20.5 16V8z"/><path d="M3.5 8l8.5 4.5L20.5 8"/></svg></div>'
+                + '<div class="empty__mark">' + ICONS.box + '</div>'
                 + '<p class="empty__title">还没有监控仓库</p>'
                 + '<p class="empty__desc">在上方填写命名空间与仓库名即可开始采集。</p></div>';
             return;
         }
-        body.innerHTML = images.map(rowHtml).join('');
+        body.innerHTML = images.map(function (img, index) { return rowHtml(img, index); }).join('');
     }
 
     async function load() {
@@ -174,4 +180,6 @@
         Dhm.el('reloadImages').addEventListener('click', load);
         load();
     });
+
+    document.addEventListener('theme:change', load);
 })();

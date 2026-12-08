@@ -58,108 +58,108 @@
 [data-theme='dark'] {
     color-scheme: dark;
 
-    --bg: #0c0a08;
-    --bg-glow-a: rgba(248, 110, 66, .10);
-    --bg-glow-b: rgba(90, 140, 220, .07);
-    --surface: #151210;
-    --surface-2: #1e1b19;
-    --surface-3: #2a2523;
-    --surface-glass: rgba(21, 18, 16, .74);
-    --line: rgba(255, 240, 224, .09);
-    --line-2: rgba(255, 240, 224, .14);
-    --line-3: rgba(255, 240, 224, .22);
-    --grid: rgba(255, 240, 224, .03);
+    --bg: #090c13;
+    --bg-glow-a: rgba(94, 138, 254, .14);
+    --bg-glow-b: rgba(168, 143, 255, .11);
+    --surface: #11151d;
+    --surface-2: #1c202a;
+    --surface-3: #2a2f3a;
+    --surface-glass: rgba(17, 21, 29, .76);
+    --line: rgba(186, 205, 255, .10);
+    --line-2: rgba(186, 205, 255, .16);
+    --line-3: rgba(186, 205, 255, .26);
+    --grid: rgba(186, 205, 255, .04);
     --noise-opacity: .05;
 
-    --text: #f4f1ec;
-    --text-dim: #afaaa4;
-    --text-faint: #8b857f;
+    --text: #f4f7fb;
+    --text-dim: #b2b8c0;
+    --text-faint: #8d949e;
 
-    --accent: #f86e42;
-    --accent-deep: #dc5529;
-    --accent-text: #fe8e62;
-    --accent-ink: #1d0d07;
-    --accent-btn-a: #f86e42;
-    --accent-btn-b: #dc5529;
-    --accent-soft: rgba(248, 110, 66, .13);
-    --accent-line: rgba(248, 110, 66, .38);
+    --accent: #5e8afe;
+    --accent-deep: #3b57ee;
+    --accent-text: #8fb0ff;
+    --accent-ink: #ffffff;
+    --accent-btn-a: #4566f5;
+    --accent-btn-b: #3450e0;
+    --accent-soft: rgba(94, 138, 254, .16);
+    --accent-line: rgba(94, 138, 254, .40);
 
-    --ok: #5ec99f;
-    --ok-soft: rgba(94, 201, 159, .13);
-    --warn: #e5b458;
-    --warn-soft: rgba(229, 180, 88, .13);
-    --bad: #f0706e;
-    --bad-soft: rgba(240, 112, 110, .13);
+    --ok: #3ddc97;
+    --ok-soft: rgba(61, 220, 151, .14);
+    --warn: #ffc247;
+    --warn-soft: rgba(255, 194, 71, .14);
+    --bad: #ff6b7d;
+    --bad-soft: rgba(255, 107, 125, .14);
 
-    --shadow-panel: 0 1px 0 rgba(255, 240, 224, .04) inset,
-        0 24px 48px -32px rgba(0, 0, 0, .9);
-    --shadow-pop: 0 24px 60px -16px rgba(0, 0, 0, .85),
-        0 0 0 1px rgba(255, 240, 224, .06);
-    --shadow-accent: 0 10px 30px -12px rgba(248, 110, 66, .50);
+    --shadow-panel: 0 1px 0 rgba(186, 205, 255, .05) inset,
+        0 28px 54px -34px rgba(0, 0, 0, .95);
+    --shadow-pop: 0 26px 64px -18px rgba(0, 0, 0, .9),
+        0 0 0 1px rgba(186, 205, 255, .08);
+    --shadow-accent: 0 12px 34px -14px rgba(69, 102, 245, .65);
 
-    /* categorical palette: one lightness family, ember-led */
-    --c1: #f86e42;
-    --c2: #c99c27;
-    --c3: #a5c367;
-    --c4: #3abb9f;
-    --c5: #85b8fe;
-    --c6: #9b96f4;
-    --c7: #ec93d6;
-    --c8: #e97d91;
-    --c9: #aab8c4;
+    /* categorical palette: vivid, one lightness family, cobalt-led */
+    --c1: #5f8bff;
+    --c2: #a88fff;
+    --c3: #d47ee1;
+    --c4: #f072b3;
+    --c5: #fd7277;
+    --c6: #e98a35;
+    --c7: #d9b100;
+    --c8: #56bd78;
+    --c9: #08bcbc;
 }
 
 [data-theme='light'] {
     color-scheme: light;
 
-    --bg: #f6f3ed;
-    --bg-glow-a: rgba(197, 65, 27, .12);
-    --bg-glow-b: rgba(64, 110, 190, .08);
+    --bg: #f2f6fb;
+    --bg-glow-a: rgba(46, 91, 224, .16);
+    --bg-glow-b: rgba(168, 120, 255, .13);
     --surface: #ffffff;
-    --surface-2: #f9f6f2;
-    --surface-3: #eeebe4;
-    --surface-glass: rgba(255, 255, 255, .80);
-    --line: rgba(43, 33, 22, .09);
-    --line-2: rgba(43, 33, 22, .16);
-    --line-3: rgba(43, 33, 22, .28);
-    --grid: rgba(43, 33, 22, .035);
-    --noise-opacity: .03;
+    --surface-2: #f6f9fd;
+    --surface-3: #e8edf5;
+    --surface-glass: rgba(255, 255, 255, .82);
+    --line: rgba(23, 37, 68, .10);
+    --line-2: rgba(23, 37, 68, .17);
+    --line-3: rgba(23, 37, 68, .30);
+    --grid: rgba(23, 37, 68, .04);
+    --noise-opacity: .025;
 
-    --text: #1f1915;
-    --text-dim: #59514b;
-    --text-faint: #6b635d;
+    --text: #151923;
+    --text-dim: #4f5661;
+    --text-faint: #636974;
 
-    --accent: #c5411b;
-    --accent-deep: #a33410;
-    --accent-text: #b03a16;
-    --accent-ink: #fdfaf3;
-    --accent-btn-a: #c5411b;
-    --accent-btn-b: #a33410;
-    --accent-soft: rgba(197, 65, 27, .10);
-    --accent-line: rgba(197, 65, 27, .30);
+    --accent: #2e5be0;
+    --accent-deep: #1f47c4;
+    --accent-text: #2450c8;
+    --accent-ink: #ffffff;
+    --accent-btn-a: #2e5be0;
+    --accent-btn-b: #1f47c4;
+    --accent-soft: rgba(46, 91, 224, .10);
+    --accent-line: rgba(46, 91, 224, .32);
 
-    --ok: #146b4f;
-    --ok-soft: rgba(20, 107, 79, .11);
-    --warn: #7d550a;
-    --warn-soft: rgba(125, 85, 10, .12);
-    --bad: #a82f2d;
-    --bad-soft: rgba(168, 47, 45, .10);
+    --ok: #0d7a54;
+    --ok-soft: rgba(13, 122, 84, .12);
+    --warn: #8a5b00;
+    --warn-soft: rgba(138, 91, 0, .12);
+    --bad: #c12a46;
+    --bad-soft: rgba(193, 42, 70, .11);
 
-    --shadow-panel: 0 1px 2px rgba(40, 30, 18, .05),
-        0 18px 40px -30px rgba(40, 30, 18, .35);
-    --shadow-pop: 0 24px 60px -20px rgba(40, 30, 18, .28),
-        0 0 0 1px rgba(40, 30, 18, .06);
-    --shadow-accent: 0 10px 26px -12px rgba(197, 65, 27, .42);
+    --shadow-panel: 0 1px 2px rgba(23, 37, 68, .06),
+        0 20px 44px -32px rgba(23, 37, 68, .40);
+    --shadow-pop: 0 26px 64px -22px rgba(23, 37, 68, .30),
+        0 0 0 1px rgba(23, 37, 68, .07);
+    --shadow-accent: 0 12px 30px -14px rgba(46, 91, 224, .50);
 
-    --c1: #be5435;
-    --c2: #876002;
-    --c3: #668528;
-    --c4: #027967;
-    --c5: #4077cd;
-    --c6: #5d59b7;
-    --c7: #ac5398;
-    --c8: #aa3b52;
-    --c9: #6e7a88;
+    --c1: #436bda;
+    --c2: #795dcb;
+    --c3: #a04dad;
+    --c4: #b94082;
+    --c5: #c43e49;
+    --c6: #ad5d00;
+    --c7: #8a6f00;
+    --c8: #127a43;
+    --c9: #067575;
 }
 
 /* ---------------------------------------------------------------- reset */
@@ -1843,6 +1843,14 @@ svg {
 .run__dot--warn { background: var(--warn); }
 .run__dot--bad { background: var(--bad); }
 
+.run:nth-child(even) .run__main {
+    background: color-mix(in oklab, var(--surface-2) 55%, transparent);
+}
+
+.run__main {
+    box-shadow: inset 2px 0 0 color-mix(in oklab, var(--run-color, var(--line)) 60%, transparent);
+}
+
 .run__main {
     min-width: 0;
     border-bottom: 1px solid var(--line);
@@ -2500,4 +2508,176 @@ svg {
 
 .head__actions .sel {
     flex: 0 1 auto;
+}
+
+/* ---------------------------------------------------------------- icons */
+.icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.btn .icon { width: 15px; height: 15px; }
+.icon-btn .icon { width: 18px; height: 18px; }
+.nav__item .icon { width: 18px; height: 18px; }
+.brand__mark .icon { width: 18px; height: 18px; }
+.boot__mark .icon { width: 22px; height: 22px; }
+.auth__mark .icon { width: 20px; height: 20px; }
+.kpi__label .icon { width: 13px; height: 13px; color: var(--kpi-color, var(--accent)); }
+.toast__icon .icon { width: 13px; height: 13px; }
+.run__chev { width: 15px; height: 15px; }
+.chart__tip-dot + * { min-width: 0; }
+
+.info {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    color: var(--text-faint);
+    cursor: help;
+    transition: color .16s, border-color .16s, background-color .16s;
+}
+
+.info .icon {
+    width: 10px;
+    height: 10px;
+    stroke-width: 2.4;
+}
+
+.info:hover {
+    color: var(--accent-text);
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+}
+
+/* ------------------------------------------------------- vivid list rows */
+.list__row {
+    --row-color: var(--accent);
+    position: relative;
+    transition: background-color .18s, box-shadow .18s;
+}
+
+.list__row {
+    background: color-mix(in oklab, var(--row-color) 9%, var(--surface-2));
+    box-shadow: inset 3px 0 0 var(--row-color);
+}
+
+.list__row:hover {
+    background: color-mix(in oklab, var(--row-color) 16%, var(--surface-2));
+    box-shadow: inset 3px 0 0 var(--row-color);
+}
+
+.list__mark {
+    background: var(--row-color);
+    border-color: transparent;
+    color: #0b0f18;
+    font-weight: 600;
+}
+
+[data-theme='light'] .list__mark {
+    color: #ffffff;
+}
+
+.list__name {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.list__cell--num {
+    color: var(--text);
+}
+
+.list__cell--time .badge {
+    background: color-mix(in oklab, var(--row-color) 12%, transparent);
+    color: color-mix(in oklab, var(--row-color) 78%, var(--text));
+}
+
+.list__head {
+    background: linear-gradient(180deg, var(--surface-2), transparent);
+}
+
+/* ------------------------------------------------------------ run status */
+.run__dot {
+    box-shadow: 0 0 0 4px var(--surface);
+}
+
+.run__dot--ok { box-shadow: 0 0 0 4px var(--surface), 0 0 12px color-mix(in oklab, var(--ok) 60%, transparent); }
+.run__dot--warn { box-shadow: 0 0 0 4px var(--surface), 0 0 12px color-mix(in oklab, var(--warn) 55%, transparent); }
+.run__dot--bad { box-shadow: 0 0 0 4px var(--surface), 0 0 12px color-mix(in oklab, var(--bad) 55%, transparent); }
+
+.run__head:hover {
+    background: color-mix(in oklab, var(--accent) 6%, transparent);
+}
+
+.run__item {
+    background: color-mix(in oklab, var(--surface-2) 80%, transparent);
+}
+
+/* ---------------------------------------------------------- distribution */
+.donut-center__value {
+    font-size: 1.7rem;
+    font-weight: 500;
+    letter-spacing: -.03em;
+}
+
+.donut-center__label {
+    margin-top: 3px;
+    font-size: 9.5px;
+    letter-spacing: .10em;
+}
+
+.dist-legend {
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.dist-legend__item {
+    grid-template-columns: 8px minmax(0, 1fr) auto;
+    grid-template-rows: auto 3px;
+    gap: 5px 9px;
+    padding: 0 2px 6px;
+    font-size: 11.5px;
+}
+
+.dist-legend__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    align-self: center;
+}
+
+.dist-legend__bar {
+    position: relative;
+    grid-column: 1 / -1;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--surface-3);
+    overflow: hidden;
+}
+
+.dist-legend__bar span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 3px;
+    transition: width .8s var(--ease);
+}
+
+.dist-legend__pct {
+    font-size: 10px;
+    color: var(--text-dim);
 }

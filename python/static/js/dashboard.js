@@ -148,6 +148,7 @@
     function kpiCell(options) {
         var cell = document.createElement('div');
         cell.className = 'kpi';
+        if (options.color) cell.style.setProperty('--kpi-color', options.color);
         cell.innerHTML = '<div class="kpi__label">' + (options.icon || '') + Dhm.escapeHtml(options.label) + '</div>'
             + '<div class="kpi__value">--</div>'
             + '<div class="kpi__meta">' + (options.meta || '') + '</div>';
@@ -186,6 +187,7 @@
         wrap.appendChild(kpiCell({
             label: '累计拉取',
             icon: ICONS.layers,
+            color: 'var(--c1)',
             value: summary.total_pulls || 0,
             meta: hasGain
                 ? '<span class="mono">近 7 天 +' + Dhm.formatCompact(gain) + '</span>'
@@ -195,6 +197,7 @@
         wrap.appendChild(kpiCell({
             label: '日均新增',
             icon: ICONS.trend,
+            color: 'var(--c8)',
             value: summary.avg_pulls_per_day || 0,
             meta: change === null
                 ? '<span>近 ' + state.days + ' 天平均</span>'
@@ -204,6 +207,7 @@
         wrap.appendChild(kpiCell({
             label: '监控仓库',
             icon: ICONS.box,
+            color: 'var(--c3)',
             value: summary.image_count || 0,
             meta: dates.length
                 ? '<span>观测 ' + dates.length + ' 天</span>'
@@ -334,7 +338,7 @@
         state.charts.daily = DhmChart.bars(host, {
             dates: dates,
             series: seriesFor(images, dates, 'pulls_per_day'),
-            height: 400,
+            height: 480,
             stacked: images.length > 1,
             formatX: Dhm.formatDate,
             formatHead: Dhm.formatDate,
@@ -377,21 +381,27 @@
         }
 
         ranked.forEach(function (item) {
+            var share = (item.value / total) * 100;
             var row = document.createElement('div');
             row.className = 'dist-legend__item';
             row.innerHTML = '<span class="dist-legend__dot"></span>'
                 + '<span class="dist-legend__name"></span>'
-                + '<span class="dist-legend__pct"></span>';
+                + '<span class="dist-legend__pct"></span>'
+                + '<span class="dist-legend__bar"><span></span></span>';
             row.querySelector('.dist-legend__dot').style.background = item.color;
             row.querySelector('.dist-legend__name').textContent = item.label;
-            row.querySelector('.dist-legend__pct').textContent = Math.round((item.value / total) * 100) + '%';
+            row.querySelector('.dist-legend__pct').textContent = (share >= 10 ? Math.round(share) : share.toFixed(1)) + '%';
+            var bar = row.querySelector('.dist-legend__bar span');
+            bar.style.background = item.color;
+            bar.style.width = share + '%';
+            bar.style.minWidth = '3px';
             legend.appendChild(row);
         });
 
         state.charts.distribution = DhmChart.donut(host, {
             items: ranked,
-            size: 236,
-            thickness: 15,
+            size: 240,
+            thickness: 22,
             formatValue: DhmChart.compact,
             centerLabel: '累计拉取',
             label: '拉取分布'
@@ -532,6 +542,7 @@
         stats.appendChild(kpiCell({
             label: '累计拉取',
             icon: ICONS.layers,
+            color: 'var(--c1)',
             value: latest.pulls_total || 0,
             meta: series.length
                 ? '<span class="mono">近 ' + state.days + ' 天 +' + Dhm.formatCompact(gain) + '</span>'
@@ -540,12 +551,14 @@
         stats.appendChild(kpiCell({
             label: '日均新增',
             icon: ICONS.trend,
+            color: 'var(--c8)',
             value: latest.avg_pulls_per_day || 0,
             meta: '<span>' + (series.length > 1 ? '近 ' + state.days + ' 天平均' : '首个观测日，无增量') + '</span>'
         }));
         stats.appendChild(kpiCell({
             label: '最近采集',
             icon: ICONS.clock,
+            color: 'var(--c6)',
             value: latest.captured_at ? Dhm.formatRelative(latest.captured_at) : '--',
             meta: latest.captured_at
                 ? '<span class="mono">' + Dhm.formatDateTime(latest.captured_at) + '</span>'

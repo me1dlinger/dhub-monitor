@@ -19,21 +19,27 @@
     }
 
     /* --------------------------------------------------------------- icons */
+    /* One icon pack (Lucide, ISC) rendered from the sprite in _icons.html. */
+    function icon(name, cls) {
+        return '<svg class="icon' + (cls ? ' ' + cls : '')
+            + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+    }
+
     var ICONS = {
-        refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4.5V11h-6.5"/></svg>',
-        plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
-        trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M18.5 7l-1 13h-11l-1-13"/></svg>',
-        external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10.5 13.5L20 4"/><path d="M19 15v4.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 .5-.5H10"/></svg>',
-        check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
-        alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7v6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
-        info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>',
-        chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>',
-        arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>',
-        layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l8.5 4.6-8.5 4.6-8.5-4.6L12 3.5z"/><path d="M3.5 12.6L12 17.2l8.5-4.6"/></svg>',
-        trend: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5l6-6 3.5 3.5 7.5-8"/><path d="M15.5 7h5v5"/></svg>',
-        box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 8l-8.5-4.5L3.5 8v8l8.5 4.5L20.5 16V8z"/><path d="M3.5 8l8.5 4.5L20.5 8"/><path d="M12 12.5V20.5"/></svg>',
-        clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>',
-        pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h4l2-5 3.5 10 2-5h5.5"/></svg>'
+        refresh: icon('refresh-cw'),
+        plus: icon('plus'),
+        trash: icon('trash-2'),
+        external: icon('external-link'),
+        check: icon('check'),
+        alert: icon('circle-alert'),
+        info: icon('info'),
+        chevron: icon('chevron-down'),
+        arrowLeft: icon('arrow-left'),
+        layers: icon('layers'),
+        trend: icon('trending-up'),
+        box: icon('package'),
+        clock: icon('clock'),
+        pulse: icon('activity')
     };
 
     /* ------------------------------------------------------------- storage */
@@ -768,6 +774,7 @@
         statusMeta: statusMeta,
         prefersReducedMotion: prefersReducedMotion,
         icons: ICONS,
+        icon: icon,
         reveal: bindReveal,
         el: el
     };
