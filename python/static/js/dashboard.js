@@ -446,38 +446,20 @@
     }
 
     /* --------------------------------------------------------------- status */
-    function renderStatus(summary) {
-        var online = !!(summary && summary.scheduler_online);
-        var card = el('schedCard');
-        var title = el('schedTitle');
-        var meta = el('schedMeta');
-        card.classList.toggle('is-online', online);
-        card.classList.toggle('is-offline', !online);
-        if (online) {
-            title.textContent = '自动采集';
-            meta.textContent = '每 ' + summary.refresh_interval_hours + ' 小时'
-                + (summary.next_refresh_at ? ' · 下次 ' + Dhm.formatTime(summary.next_refresh_at) : '');
-        } else {
-            title.textContent = '自动采集已停止';
-            meta.textContent = summary && summary.last_refresh_at
-                ? '上次 ' + Dhm.formatRelative(summary.last_refresh_at)
-                : '等待首次采集';
-        }
-
+    function renderMeta(summary) {
+        if (!summary) return;
+        var online = !!summary.scheduler_online;
         var parts = [];
-        if (summary && summary.last_refresh_at) {
-            parts.push('上次采集 ' + Dhm.formatRelative(summary.last_refresh_at));
-        } else {
-            parts.push('尚无采集记录');
-        }
+        parts.push(summary.last_refresh_at
+            ? '上次采集 ' + Dhm.formatRelative(summary.last_refresh_at)
+            : '尚无采集记录');
         if (online) {
             parts.push('每 ' + summary.refresh_interval_hours + ' 小时');
             if (summary.next_refresh_at) parts.push('下次 ' + Dhm.formatTime(summary.next_refresh_at));
         } else {
             parts.push('自动采集未运行');
         }
-        var metaNode = el('pageMeta');
-        metaNode.innerHTML = parts.map(function (part, index) {
+        Dhm.el('pageMeta').innerHTML = parts.map(function (part, index) {
             return (index ? '<span class="sep"></span>' : '') + '<span>' + Dhm.escapeHtml(part) + '</span>';
         }).join('');
     }
@@ -491,7 +473,7 @@
 
         var data = state.data;
         if (!data) return;
-        renderStatus(data.summary);
+        renderMeta(data.summary);
 
         var images = data.images || [];
         var dates = unionDates(images);
@@ -735,16 +717,6 @@
         }
     }
 
-    async function pollHealth() {
-        try {
-            var health = await fetch('/api/health').then(function (r) { return r.json(); });
-            if (state.data) renderStatus(Object.assign({}, state.data.summary, health));
-            else renderStatus(health);
-        } catch (e) {
-            renderStatus({ scheduler_online: false });
-        }
-    }
-
     /* ---------------------------------------------------------------- bind */
     function bind() {
         daysSeg = Dhm.Segmented(el('daysSeg'), {
@@ -803,8 +775,11 @@
         if (match) state.view = parseInt(match[1], 10);
         skeleton();
         loadOverview(true);
-        pollHealth();
-        setInterval(pollHealth, 45000);
+    });
+
+    document.addEventListener('dhm:health', function (event) {
+        if (state.data) renderMeta(Object.assign({}, state.data.summary, event.detail));
+        else renderMeta(event.detail);
     });
 
     document.addEventListener('theme:change', function () {

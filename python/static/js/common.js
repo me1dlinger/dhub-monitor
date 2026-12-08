@@ -222,6 +222,45 @@
         });
     }
 
+    /* ----------------------------------------------------- scheduler status */
+    function renderScheduler(health) {
+        var card = el('schedCard');
+        var title = el('schedTitle');
+        var meta = el('schedMeta');
+        if (!card || !title || !meta) return;
+        var online = !!(health && health.scheduler_online);
+        card.classList.toggle('is-online', online);
+        card.classList.toggle('is-offline', !online);
+        if (online) {
+            title.textContent = '自动采集';
+            meta.textContent = '每 ' + (health.refresh_interval_hours || 6) + ' 小时'
+                + (health.next_refresh_at ? ' · 下次 ' + formatTime(health.next_refresh_at) : '');
+        } else {
+            title.textContent = '自动采集已停止';
+            meta.textContent = health && health.last_refresh_at
+                ? '上次 ' + formatRelative(health.last_refresh_at)
+                : '等待首次采集';
+        }
+    }
+
+    var schedulerTimer = null;
+
+    async function pollScheduler() {
+        try {
+            var health = await fetch('/api/health').then(function (response) { return response.json(); });
+            renderScheduler(health);
+            document.dispatchEvent(new CustomEvent('dhm:health', { detail: health }));
+        } catch (e) {
+            renderScheduler({ scheduler_online: false });
+        }
+    }
+
+    function startSchedulerPolling() {
+        if (schedulerTimer) return;
+        pollScheduler();
+        schedulerTimer = setInterval(pollScheduler, 45000);
+    }
+
     /* --------------------------------------------------------------- toast */
     function toast(message, type) {
         var wrap = el('toasts');
@@ -740,6 +779,7 @@
 
     /* ------------------------------------------------------------ bootstrap */
     document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('app:ready', startSchedulerPolling);
         bindTheme();
         bindLogin();
         bindTooltip();
@@ -772,6 +812,8 @@
         currentTheme: currentTheme,
         applyTheme: applyTheme,
         statusMeta: statusMeta,
+        renderScheduler: renderScheduler,
+        pollScheduler: pollScheduler,
         prefersReducedMotion: prefersReducedMotion,
         icons: ICONS,
         icon: icon,

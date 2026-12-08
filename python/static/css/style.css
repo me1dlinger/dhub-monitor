@@ -721,7 +721,11 @@ svg {
 }
 
 .btn:active {
-    transform: translateY(1px);
+    background: var(--surface-3);
+}
+
+.btn--primary:active {
+    background: var(--accent-btn-b);
 }
 
 .btn:disabled {
@@ -731,13 +735,13 @@ svg {
 
 .btn--primary {
     border-color: transparent;
-    background: linear-gradient(180deg, var(--accent-btn-a), var(--accent-btn-b));
+    background: var(--accent-btn-a);
     color: var(--accent-ink);
-    box-shadow: var(--shadow-accent), inset 0 1px 0 rgba(255, 255, 255, .18);
+    box-shadow: none;
 }
 
 .btn--primary:hover {
-    background: linear-gradient(180deg, var(--accent-btn-a), var(--accent-btn-a));
+    background: var(--accent-btn-b);
     border-color: transparent;
 }
 
@@ -865,15 +869,14 @@ svg {
     height: calc(100% - 6px);
     border-radius: 7px;
     background: var(--surface);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset,
-        0 2px 8px -2px rgba(0, 0, 0, .4);
+    box-shadow: none;
     border: 1px solid var(--line-2);
     transition: transform .28s var(--ease), width .28s var(--ease);
     pointer-events: none;
 }
 
 [data-theme='light'] .seg__thumb {
-    box-shadow: 0 1px 3px rgba(40, 30, 18, .12);
+    box-shadow: none;
 }
 
 .seg__btn {
