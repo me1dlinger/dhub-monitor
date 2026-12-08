@@ -1,5 +1,7 @@
 __pycache__/
 myenv/
+.venv/
+.pytest_cache/
 AGENTS.md
 python/data/
 .env

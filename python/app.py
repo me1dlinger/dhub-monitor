@@ -1,9 +1,10 @@
 """Docker Hub Monitor - Flask web application.
 
-The web process only serves the UI and the JSON API. Periodic collection runs
-in a separate scheduler process (see ``scheduler.py``); both share the SQLite
-database and a cross-process lock so a manual refresh can never overlap a
-scheduled one.
+This process serves the UI and the JSON API, and it also owns the collection
+schedule: ``scheduling.start_background()`` starts the APScheduler jobs while
+the module is imported, so starting the app is the only thing deployment has to
+do. Every refresh — scheduled or manual — runs under one cross-process lock, so
+two runs can never overlap.
 """
 
 import functools
@@ -23,8 +24,6 @@ from config import (
     AUTH_SECRET,
     BASE_DIR,
     DEFAULT_DAYS,
-    EMBEDDED_SCHEDULER,
-    LOCAL_TZ,
     LOGIN_LOCKOUT_SECONDS,
     LOGIN_MAX_ATTEMPTS,
     REFRESH_INTERVAL_HOURS,
@@ -49,6 +48,7 @@ from docker_service import (
     get_tags,
 )
 from refresh import refresh_image, run_refresh
+from scheduling import next_refresh_at, scheduler_running, start_background
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s [web] %(message)s')
 logger = logging.getLogger(__name__)
@@ -62,7 +62,7 @@ _SCHEDULER_STALE_SECONDS = 180
 
 def _asset_version():
     parts = []
-    for rel in ('css/style.css', 'js/theme.js', 'js/common.js',
+    for rel in ('css/style.css', 'js/theme.js', 'js/common.js', 'js/charts.js',
                 'js/dashboard.js', 'js/manage.js', 'js/logs.js'):
         path = os.path.join(BASE_DIR, 'static', *rel.split('/'))
         try:
@@ -120,19 +120,9 @@ app.config['JSON_SORT_KEYS'] = False
 app.config['MAX_CONTENT_LENGTH'] = 256 * 1024
 
 init_db()
-
-if EMBEDDED_SCHEDULER:
-    from apscheduler.schedulers.background import BackgroundScheduler
-
-    from scheduling import configure as configure_scheduler
-
-    _embedded_scheduler = BackgroundScheduler(timezone=LOCAL_TZ)
-    configure_scheduler(_embedded_scheduler)
-    _embedded_scheduler.start()
-    logger.info(
-        'embedded scheduler started (every %sh); set EMBEDDED_SCHEDULER=false '
-        'when running the dedicated scheduler', REFRESH_INTERVAL_HOURS,
-    )
+# The web process is also the scheduler: no second process has to be started or
+# kept alive for collection to run.
+start_background()
 
 
 # --------------------------------------------------------------------------- #
@@ -193,6 +183,8 @@ def _scheduler_status():
     return {
         'scheduler_online': online,
         'scheduler_heartbeat': heartbeat,
+        'scheduler_running': scheduler_running(),
+        'next_refresh_at': next_refresh_at(),
         'refresh_interval_hours': REFRESH_INTERVAL_HOURS,
     }
 
@@ -348,6 +340,7 @@ def api_overview():
         series_by_image.setdefault(row['image_id'], []).append({
             'date': row['date'],
             'pulls_total': row['pulls_total'],
+            'pulls_delta': row['pulls_delta'],
             'pulls_per_day': row['pulls_per_day'],
         })
 

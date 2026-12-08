@@ -38,13 +38,6 @@ def _get_str(name, default=''):
     return value.strip()
 
 
-def _get_bool(name, default=False):
-    value = os.getenv(name)
-    if value is None or str(value).strip() == '':
-        return default
-    return str(value).strip().lower() in ('1', 'true', 'yes', 'on')
-
-
 APP_NAME = _get_str('APP_NAME', 'Docker Hub Monitor') or 'Docker Hub Monitor'
 
 # An empty secret disables authentication. Never fall back to a well-known
@@ -55,9 +48,6 @@ REFRESH_INTERVAL_HOURS = _get_int('REFRESH_INTERVAL', 6, minimum=1)
 # Optional crontab expression (5 fields) that overrides the interval, e.g.
 # "0 */2 * * *" for every 2 hours on the hour.
 REFRESH_CRON = _get_str('REFRESH_CRON', '')
-# Run the scheduler inside the web process (convenient for local development).
-# Set to false when a dedicated scheduler process is running, as in Docker.
-EMBEDDED_SCHEDULER = _get_bool('EMBEDDED_SCHEDULER', True)
 DEFAULT_DAYS = _get_int('DEFAULT_DAYS', 14, minimum=1)
 PORT = _get_int('PORT', 5000, minimum=1)
 HOST = _get_str('HOST', '0.0.0.0') or '0.0.0.0'
@@ -80,6 +70,10 @@ LOGIN_LOCKOUT_SECONDS = _get_int('LOGIN_LOCKOUT_SECONDS', 300, minimum=30)
 DATA_DIR = _get_str('DATA_DIR') or os.path.join(BASE_DIR, 'data')
 DB_PATH = os.path.join(DATA_DIR, 'monitor.db')
 LOCK_PATH = os.path.join(DATA_DIR, 'refresh.lock')
+# Held for the lifetime of the process that runs the scheduler. The web process
+# is the only scheduler in a normal deployment; a second worker that cannot take
+# this lock stays a pure web worker instead of double-scheduling.
+SCHEDULER_LOCK_PATH = os.path.join(DATA_DIR, 'scheduler.lock')
 
 TIMEZONE = _get_str('TZ') or 'Asia/Shanghai'
 
