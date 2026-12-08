@@ -53,6 +53,8 @@ docker compose up -d --build
 
 > 本地开发读取 `python/.env`；Docker 部署读取项目根目录 `.env`（compose 同时用于变量替换）。
 
+刷新时刻规则：`REFRESH_INTERVAL` 能整除 24 时按整点触发（如 2 → 00:00、02:00 … 22:00），否则从进程启动时刻起按间隔触发；需要任意时刻用 `REFRESH_CRON`（5 段 crontab，优先于间隔）。修改后重启容器生效。
+
 多 worker 部署也安全：只有拿到 `data/scheduler.lock` 的进程会运行调度，其余进程只提供 HTTP。
 
 ## 接口
